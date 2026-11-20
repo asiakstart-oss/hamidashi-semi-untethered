@@ -133,8 +133,7 @@ Every run that reaches `READY!` automatically appends its stage timing breakdown
 ├── tools/
 │   ├── upload-semi-untethered.cjs  # Local cap checker (--check) & HTTP save:/ uploader
 │   └── verify-lua-buffers.cjs      # 36-check byte-for-byte parity test suite (Lua 5.1 vs JS)
-├── LICENSE               # GNU General Public License v2.0
-└── LICENSE-CivSwitchFS   # CivSwitchFS MIT License
+└── LICENSE               # GNU General Public License v2.0
 ```
 
 ### Running Local Verification Checks
@@ -162,4 +161,32 @@ This project builds directly upon the research, exploit chains, and tooling crea
 
 **Development Note (LLM Disclosure):** Portions of the Node.js-to-Lua 5.1 translation, the 36-check byte-for-byte parity verification suite (`tools/verify-lua-buffers.cjs`), and documentation were developed with LLM assistance, with all IPC/ROP buffers verified against the upstream reference builders and tested on physical Switch 2 hardware.
 
-Licensed under **GPL v2.0** (compatible with upstream `ns2jb` and `seedsow-fs-kaihen`).
+Licensed under **GPL v2.0** (see [`LICENSE`](LICENSE), compatible with upstream `ns2jb` and `seedsow-fs-kaihen`).
+
+<details>
+<summary><strong>CivSwitchFS MIT License Notice (ItsNerisma)</strong></summary>
+
+```text
+MIT License
+
+Copyright (c) 2026 ItsNerisma
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+</details>
