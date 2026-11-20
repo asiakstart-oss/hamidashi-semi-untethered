@@ -313,7 +313,7 @@ function M.run(opts)
             if attempt < max_attempts then
                 rt.wait_ms(RETRY_PAUSE_MS)
             else
-                buf_log("STOP: reached max attempts (" .. max_attempts .. ") without promotion; close and restart the game")
+                buf_log("STOP: reached max attempts (" .. max_attempts .. ") without promotion; restart the Switch")
                 flush_logs(rt, fs)
                 return {ok = false, exhausted = true, logs = log_lines}
             end
@@ -542,7 +542,7 @@ function M.start_frame_runner()
                     phase = "setup"
                     flush_new_lines()
                 else
-                    buf_log("STOP: reached max attempts (" .. max_attempts .. ") without promotion; close and restart the game")
+                    buf_log("STOP: reached max attempts (" .. max_attempts .. ") without promotion; restart the Switch")
                     return finish_run()
                 end
 
