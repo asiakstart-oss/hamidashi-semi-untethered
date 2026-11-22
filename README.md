@@ -47,6 +47,11 @@ sdmc:/
 ```
 
 ### Step B — One-Time Save Upload to `save:/`
+
+> [!TIP]
+> **Avoiding the Close-and-Reopen Step on `Seedsow Lua Editor` Saves (Optional Second Profile Setup):**
+> If your main user profile uses a `Seedsow Lua Editor` slot save and you do not want to close and relaunch the game every time before pressing **`A`**, you can set up a dedicated second Switch user profile using `alula`'s direct-boot launcher save (`switch-artemis-launcher`) with a homebrew save manager before uploading. Upload the standalone on-console files to that second profile so it boots straight into the `A / B / Y` launcher menu ready to run in one launch, while keeping your main profile's save untouched. The uploader never alters the base bootstrap files (`save:/core.lua`, `save:/inject.iet`, `save:/inject.lua`, or `save:/http.lua`).
+
 1. Have *Seedsow Lullaby* (Demo or Retail) installed with the `ns2jb` / Artemis save injected.
 2. Launch *Seedsow Lullaby* on your Switch 2 and press **`Y`** at the launcher menu to start the HTTP server (`port 8080`).
 3. On your PC/Mac (with Node.js installed), run:
