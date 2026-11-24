@@ -33,17 +33,19 @@ Download the latest `kaiHEN` release zip from [`ouncebrew/kaihen/releases`](http
 sdmc:/
 ├── hbmenu.nro
 ├── kaihen/
-│   └── bin/
-│       ├── bootstrap.bin
-│       ├── ro/
-│       │   └── main
-│       ├── hen/
-│       │   └── main
-│       └── game/
-│           └── main
+│   ├── bin/
+│   │   ├── bootstrap.bin
+│   │   ├── ro/
+│   │   │   └── main
+│   │   ├── hen/
+│   │   │   └── main
+│   │   └── game/
+│   │       └── main
+│   └── lib/
+│       ├── libounce.so.1
+│       └── ... (shared libraries from sdcard/kaihen/lib/)
 └── switch/
-    └── ounceshell/
-        └── ounceshell.nro
+    └── ounceshell.nro
 ```
 
 ### Step B — One-Time Save Upload to `save:/`
