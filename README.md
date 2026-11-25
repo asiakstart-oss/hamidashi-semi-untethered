@@ -71,6 +71,11 @@ sdmc:/
    ```
 4. Close *Seedsow Lullaby*, then hold **`R`** while launching your donor game to open **`hbmenu`**.
 
+> [!CAUTION]
+> **If an Attempt Stops Without Promotion:**
+> - **`STOP: attempt cleanup could not verify retry safety; restart the Switch` (or `STOP: retry unsafe!`):** Do **NOT** close the game from the HOME menu or use a normal software restart. Hold the **Power button for 15 seconds** to force power off the console so unretired cache state is never flushed to save storage.
+> - **`STOP: reached max attempts (5) without promotion; restart the Switch`:** All attempts cleaned up safely; restart the console before running again.
+
 ### B. `Seedsow Lua Editor` Saves (Launcher in a Save Slot, e.g. Slot 6 or Slot 7)
 
 > [!IMPORTANT]
