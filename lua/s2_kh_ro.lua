@@ -1,5 +1,5 @@
 -- s2_kh_ro.lua — API Workers, Donor Stage, Gate Controller, RO Launch & Bootstrap NRO
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 -- Split from s2_kaihen.lua to stay under the 32,768-byte http.lua PUT /save upload cap.
 
 local P = require("s2_prim")
@@ -546,7 +546,7 @@ function R.run_ro_and_bootstrap(M, env)
     end
 
     if not ok_chain then error(err_chain) end
-    kh_log("=== READY! Close Seedsow Lullaby and hold R while launching a game ===")
+    kh_log("=== READY! Close Hamidashi Creative Demo and hold R while launching a game ===")
     return ctx.henStartup
 end
 

@@ -1,0 +1,12 @@
+# Local console configuration
+tools/console-host.txt
+
+# Logs
+*.log
+logs/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

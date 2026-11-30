@@ -1,4 +1,5 @@
 -- s2_promote.lua — Neighbor Release, Address Qualification, Root Scan & Promotion
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 
 local P    = require("s2_prim")
 local FS   = require("s2_fs")

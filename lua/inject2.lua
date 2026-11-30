@@ -170,7 +170,7 @@ local function launcher_main()
 	init_console()
 
 	print("==============================================")
-	print(" switch-artemis-launcher (Seedsow + kaiHEN)")
+	print(" switch-artemis-launcher (Hamidashi + kaiHEN)")
 	print("==============================================")
 	print(" Press a button on the controller to launch:")
 	print(" A : Run semi-untethered kaiHEN (exploita2.lua)")

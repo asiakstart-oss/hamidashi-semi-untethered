@@ -1,5 +1,5 @@
--- s2_main.lua — Semi-Untethered Seedsow Lullaby Main Orchestrator (Stage A -> B -> C -> D)
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- s2_main.lua — Semi-Untethered Hamidashi Creative Main Orchestrator (Stage A -> B -> C -> D)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 
 if _G.e then
     package.path = "save:/?.lua;save:/lib/?.lua"
@@ -206,13 +206,13 @@ local function load_kaihen_module(rt, fs, log_fn)
     return require("s2_kaihen")
 end
 
--- Best-effort append of accumulated diagnostic log lines to `/kaihen/seedsow_run.log` on sdmc:
+-- Best-effort append of accumulated diagnostic log lines to `/kaihen/hamidashi_run.log` on sdmc:
 local function append_sd_log(rt, fs, log_lines, sd_path)
     local state = _G.fsKaihen
     if not (state and state.domainSession and log_lines and #log_lines > 0) then
         return false
     end
-    sd_path = sd_path or "/kaihen/seedsow_run.log"
+    sd_path = sd_path or "/kaihen/hamidashi_run.log"
     local ok_write = pcall(function()
         local plain = fs.clone_object(state.domainSession.handle, state.domainSession.rootObj)
         if plain == 0 then return end
@@ -279,7 +279,7 @@ function M.run(opts)
         end
     end
 
-    buf_log("=== Seedsow Semi-Untethered fsp-srv + kaiHEN (No PC / No RPC) ===")
+    buf_log("=== Hamidashi Semi-Untethered fsp-srv + kaiHEN (No PC / No RPC) ===")
     buf_log("Credits: pepsipu, kurumuz, Gezine, Slapah, ItsNerisma, aveao, alula, Malev0")
 
     local rt = P.bind_n2h(N)
@@ -387,7 +387,7 @@ function M.start_frame_runner()
     local t_attempt0, t_r0, t_p0 = 0, 0, 0
 
     if _G.n2h_clear then _G.n2h_clear() end
-    buf_log("=== Seedsow Semi-Untethered fsp-srv + kaiHEN (No PC / No RPC) ===")
+    buf_log("=== Hamidashi Semi-Untethered fsp-srv + kaiHEN (No PC / No RPC) ===")
     flush_new_lines()
 
     local function finish_run()

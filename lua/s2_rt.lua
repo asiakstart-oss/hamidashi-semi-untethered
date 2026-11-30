@@ -1,5 +1,5 @@
 -- s2_rt.lua — Live Console Memory, Allocation Tracking & Mount Table Binding (`_G.n2h`)
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 -- Split from s2_prim.lua to stay under the 32,768-byte http.lua PUT /save upload cap.
 
 local str_byte = string.byte
@@ -257,7 +257,7 @@ function R.attach(M)
             return h, 0
         end
 
-        -- Read-only Mount Table walk (`SDK + 0xB35868`) from `console/n2h_accessor.lua`
+        -- Read-only Mount Table walk (`SDK + 0xCC92A8`) from `console/n2h_accessor.lua`
         function rt.list_mounts()
             local head = SDK + O.SDK.MOUNT_TABLE_HEAD
             local hb = rt.safe_read(head, 0x20)

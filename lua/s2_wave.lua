@@ -1,5 +1,5 @@
 -- s2_wave.lua — Payload Configuration, Wave Analysis, Campaign Loop & Alias Installer
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 -- Split from s2_race.lua to stay under the 32,768-byte http.lua PUT /save upload cap.
 
 local P  = require("s2_prim")

@@ -1,5 +1,5 @@
 -- s2_prim.lua — Standalone Lua 5.1 Primitives, HIPC/CMIF Framing & ROP Worker Builder
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 -- Credits: pepsipu, kurumuz (ns2jb / kaiHEN), Gezine (CivSwitch), Slapah, ItsNerisma (CivSwitchFS),
 --          s8n / aveao, Netfreak25 (CivSwitchFS-kaiHEN), alula (switch-artemis-launcher),
 --          Malev0, manupear, McGlowSticks, TheCrazy8 (seedsow-fs-kaihen).
@@ -19,68 +19,68 @@ local str_format = string.format
 local tbl_concat = table.concat
 
 -- ---------------------------------------------------------------------------
--- 1. Verified Seedsow Lullaby Native Offsets (MAIN & nnSdk)
+-- 1. Verified Hamidashi Creative Demo Native Offsets (MAIN & nnSdk)
 -- ---------------------------------------------------------------------------
 M.OFFSETS = {
     MAIN = {
-        MALLOC          = 0x262160,
-        FREE            = 0x2621b0,
-        G_LOAD_X0       = 0x0828ac,
-        G_LOAD_X19      = 0x002f34,
-        G_CALL3_VOID    = 0x0c1530,
-        G_CALL2         = 0x0c27d8,
-        G_STORE_X0_X19  = 0x173db4,
-        G_PEEK_X0_X19   = 0x173dc8,
+        MALLOC          = 0x25bbe0,
+        FREE            = 0x25bc30,
+        G_LOAD_X0       = 0x078400,
+        G_LOAD_X19      = 0x076030,
+        G_CALL3_VOID    = 0x0b9e60,
+        G_CALL2         = 0x0baf48,
+        G_STORE_X0_X19  = 0x156e4c,
+        G_PEEK_X0_X19   = 0x156e38,
     },
     SDK = {
-        FS_COMMIT_SAVE      = 0x0a7f70,
-        EVENT_INIT          = 0x1324e0,
-        EVENT_FINALIZE      = 0x132510,
-        EVENT_SIGNAL        = 0x132520,
-        EVENT_CLEAR         = 0x132640,
-        EVENT_WAIT          = 0x132680,
-        EVENT_TRY_WAIT      = 0x1327e0,
-        OS_GET_PRIO         = 0x1370c0,
-        OS_YIELD            = 0x1370f0,
-        OS_SLEEP            = 0x137100,
-        TRY_WAIT_THREAD     = 0x137110,
-        AVAILABLE_CORES     = 0x1371e0,
-        OS_GET_THREAD_ID    = 0x1371f0,
-        OS_TICK             = 0x137240,
-        OS_TICK_FREQ        = 0x137270,
-        PTHREAD_SETPRIO     = 0x141d80,
-        PTHREAD_CREATE      = 0x142180,
-        PTHREAD_EXIT        = 0x142410,
-        PTHREAD_JOIN        = 0x142480,
-        PTHREAD_ATTR_INIT   = 0x1426c0,
-        PTHREAD_ATTR_DESTROY= 0x142700,
-        PTHREAD_SETAFFINITY = 0x1428f0,
-        GET_TLS             = 0x14ba80,
-        IPC_DISPATCHER      = 0x14ba90,
-        SM_GET_SERVICE      = 0x14cc90,
-        SVC_SET_MEM_PERM    = 0x168aec,
-        SVC_QUERY_MEM       = 0x168b0c,
-        SVC_EXIT_THREAD     = 0x168b4c,
-        SVC_SLEEP_THREAD    = 0x168b54,
-        EVENT_SYSCALL_SCAN  = 0x168b20, -- 1477408 / 1477376 scan window
-        SVC_SIGNAL_EVENT    = 0x168bac,
-        SVC_CLEAR_EVENT     = 0x168bb4,
-        SVC_CLOSE_HANDLE    = 0x168be4,
-        SVC_WAIT_SYNC       = 0x168bf4, -- 1477620 (0x168bf4)
-        SVC_CANCEL_SYNC     = 0x168c0c, -- 1477644 (0x168c0c)
-        SVC_CONNECT_PORT    = 0x168c34,
-        SVC_SEND_SYNC_TLS   = 0x168c4c,
-        SVC_SEND_SYNC_USER  = 0x168c54, -- svc #0x22: (buf, size, handle)
-        SVC_GET_THREAD_ID   = 0x168c74, -- 1477748 (0x168c74)
-        SVC_GET_INFO        = 0x168ca4, -- 1477796 (0x168ca4)
-        SVC_WAIT_ADDRESS    = 0x168d1c, -- 1477916 (0x168d1c)
-        SVC_SIGNAL_ADDRESS  = 0x168d24, -- 1477924 (0x168d24)
-        VCALL8_RESTORE      = 0x3d9e54,
-        MEMCPY              = 0x5224e0,
-        MEMSET              = 0x522af0,
-        LONGJMP             = 0x5511b4,
-        MOUNT_TABLE_HEAD    = 0xB35868,
-        APP_SM_HANDLE_SLOT  = 0xB5459C,
+        FS_COMMIT_SAVE      = 0x1bcee0,
+        EVENT_INIT          = 0x346000,
+        EVENT_FINALIZE      = 0x346030,
+        EVENT_SIGNAL        = 0x346040,
+        EVENT_CLEAR         = 0x3461d0,
+        EVENT_WAIT          = 0x346200,
+        EVENT_TRY_WAIT      = 0x346390,
+        OS_GET_PRIO         = 0x348c30,
+        OS_YIELD            = 0x348c60,
+        OS_SLEEP            = 0x348c70,
+        TRY_WAIT_THREAD     = 0x348c80,
+        AVAILABLE_CORES     = 0x348d50,
+        OS_GET_THREAD_ID    = 0x348d60,
+        OS_TICK             = 0x348db0,
+        OS_TICK_FREQ        = 0x348de0,
+        PTHREAD_SETPRIO     = 0x57ddb0,
+        PTHREAD_CREATE      = 0x58c310,
+        PTHREAD_EXIT        = 0x57ddc0,
+        PTHREAD_JOIN        = 0x57dd40,
+        PTHREAD_ATTR_INIT   = 0x5253c8,
+        PTHREAD_ATTR_DESTROY= 0x560f30,
+        PTHREAD_SETAFFINITY = 0x57dd50,
+        GET_TLS             = 0x384fb0,
+        IPC_DISPATCHER      = 0x384fc0,
+        SM_GET_SERVICE      = 0x387430,
+        SVC_SET_MEM_PERM    = 0x39f99c,
+        SVC_QUERY_MEM       = 0x39f9d4,
+        SVC_EXIT_THREAD     = 0x39fa14,
+        SVC_SLEEP_THREAD    = 0x39fa1c,
+        EVENT_SYSCALL_SCAN  = 0x39fa00,
+        SVC_SIGNAL_EVENT    = 0x39fa8c,
+        SVC_CLEAR_EVENT     = 0x39fa94,
+        SVC_CLOSE_HANDLE    = 0x39faac,
+        SVC_WAIT_SYNC       = 0x39fabc,
+        SVC_CANCEL_SYNC     = 0x39fad4,
+        SVC_CONNECT_PORT    = 0x39fafc,
+        SVC_SEND_SYNC_TLS   = 0x39fb14,
+        SVC_SEND_SYNC_USER  = 0x39fb1c,
+        SVC_GET_THREAD_ID   = 0x39fb3c,
+        SVC_GET_INFO        = 0x39fb6c,
+        SVC_WAIT_ADDRESS    = 0x39fbe4,
+        SVC_SIGNAL_ADDRESS  = 0x39fbec,
+        VCALL8_RESTORE      = 0x362674,
+        MEMCPY              = 0x53acf8,
+        MEMSET              = 0x53b390,
+        LONGJMP             = 0x520ef4,
+        MOUNT_TABLE_HEAD    = 0xCC92A8,
+        APP_SM_HANDLE_SLOT  = 0xD030D8,
     }
 }
 
@@ -663,7 +663,7 @@ function M.tipc_get_service_packet(name)
 end
 
 -- ---------------------------------------------------------------------------
--- 5. Seedsow Native Worker ROP Frame Builder (Matches seed-rop-chain.cjs)
+-- 5. Hamidashi Native Worker ROP Frame Builder (Matches seed-rop-chain.cjs)
 -- ---------------------------------------------------------------------------
 function M.build_worker_frame(base, limit, calls, sdk, main)
     if (base % 4096) ~= 0 or (sdk % 4096) ~= 0 or (main % 4096) ~= 0 then
@@ -765,12 +765,12 @@ function M.build_worker_frame(base, limit, calls, sdk, main)
         r = M.put_u64(r, 0x18, job.args[4])
         r = M.put_u64(r, 0x48, G_CALL2)
         -- B frame (+0x50)
-        r = M.put_u64(r, 0x58, G_STORE)
+        r = M.put_u64(r, 0x58, base + results + (i - 1) * 8)
         r = M.put_bytes(r, 0x60, M.SENTINEL_BYTES)
-        r = M.put_u64(r, 0x68, base + results + (i - 1) * 8)
+        r = M.put_u64(r, 0x68, G_STORE)
         -- S frame (+0x70)
-        r = M.put_u64(r, 0x78, (i < count) and VCALL8 or PTHREAD_EXIT)
-        r = M.put_u64(r, 0x88, (i < count) and (base + jobs_base + i * JOB) or 0)
+        r = M.put_u64(r, 0x78, (i < count) and (base + jobs_base + i * JOB) or 0)
+        r = M.put_u64(r, 0x88, (i < count) and VCALL8 or PTHREAD_EXIT)
         regs_list[i] = r
 
         local j = str_rep("\0", JOB)

@@ -1,4 +1,4 @@
--- core2.lua — Safe Bootstrap Wrapper for Seedsow Lullaby (save:/core2.lua)
+-- core2.lua — Safe Bootstrap Wrapper for Hamidashi Creative Demo (save:/core2.lua)
 -- Preserves stock save:/core.lua, save:/inject.iet, save:/inject.lua, and save:/http.lua.
 -- Holding '-' (MINUS, key 114) at the launcher menu skips core2.lua and enters Recovery Mode.
 -- Pressing 'Y' (key 113) starts the stock HTTP server on port 8080.

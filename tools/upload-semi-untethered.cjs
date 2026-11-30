@@ -19,7 +19,7 @@ const TOOLS_DIR = __dirname;
 const ROOT_DIR = path.resolve(TOOLS_DIR, '..');
 const LUA_DIR = path.join(ROOT_DIR, 'lua');
 const LOCAL_HOST_FILE = path.join(TOOLS_DIR, 'console-host.txt');
-const SIBLING_HOST_FILE = path.resolve(ROOT_DIR, '..', 'seedsow-fs-kaihen', 'tools', 'console-host.txt');
+const SIBLING_HOST_FILE = path.resolve(ROOT_DIR, '..', 'seedsow-semi-untethered', 'tools', 'console-host.txt');
 
 const UPLOAD_CAP = 32000; // source cap
 const WIRE_CAP = 28600;   // < 0x7000 (28,672) BODY_CAP on mac2jb / Nov 2 http.lua saves
@@ -273,7 +273,7 @@ async function main() {
     'end)',
     'local s = "save\\0"',
     'local p = N.str_addr(s) + 0x18',
-    'local fn = (N.offsets_sdk and N.offsets_sdk.fs_commit_save_data) and N.sdk("fs_commit_save_data") or (N.sdk_base + 0x0a7f70)',
+    'local fn = (N.offsets_sdk and N.offsets_sdk.fs_commit_save_data) and N.sdk("fs_commit_save_data") or (N.sdk_base + 0x1bcee0)',
     'local r = N.call_deep(fn, p, 0, 0, 0, 0)',
     'if N.log then N.log(string.format("[+] UPLOAD COMPLETE: files committed, /hole cleaned, asb=%s (commit_rc=0x%x)", patched_asb, r or -1)) end',
     'print(string.format("commit_rc=0x%x asb=%s", r or -1, patched_asb))',

@@ -1,5 +1,5 @@
 -- s2_fs.lua — Signed-Cache Planner, Root Layout Analyzer & fsp-srv / IStorage Helpers
--- Target: Switch 2 (Ounce) — Seedsow Lullaby (Artemis Lua 5.1 VM)
+-- Target: Switch 2 (Ounce) — Hamidashi Creative Demo (Artemis Lua 5.1 VM)
 
 local P = require("s2_prim")
 
