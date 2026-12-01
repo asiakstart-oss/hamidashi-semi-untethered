@@ -1,7 +1,7 @@
 # hamidashi-semi-untethered — Standalone On-Console `fsp-srv` + `kaiHEN` for *Hamidashi Creative Demo* (Switch 2)
 
-[![Download v1.0.0 (.zip)](https://img.shields.io/badge/Download_Release-v1.0.0_(.zip)-2ea44f?style=for-the-badge&logo=gitlab)](https://gitlab.com/rushinz/hamidashi-semi-untethered/-/releases/v1.0.0/downloads/hamidashi-semi-untethered-v1.0.0.zip)
-[![Releases Page](https://img.shields.io/badge/GitLab-Releases_Page-fc6d26?style=for-the-badge&logo=gitlab)](https://gitlab.com/rushinz/hamidashi-semi-untethered/-/releases)
+[![Download v1.0.0 (.zip)](https://img.shields.io/badge/Download_Release-v1.0.0_(.zip)-2ea44f?style=for-the-badge&logo=github)](https://github.com/leanne-purple/hamidashi-semi-untethered/archive/refs/tags/release.zip)
+[![Releases Page](https://img.shields.io/badge/GitHub-Releases_Page-181717?style=for-the-badge&logo=github)](https://github.com/leanne-purple/hamidashi-semi-untethered/releases)
 
 A **100% standalone, semi-untethered on-console Lua 5.1 port** of the `fsp-srv` + `kaiHEN` exploit chain for *Hamidashi Creative Demo* (**Title ID: `0100848014154000`**) on Nintendo Switch 2 (Ounce).
 
