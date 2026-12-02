@@ -549,7 +549,12 @@ function M.start_frame_runner()
             elseif phase == "kaihen" then
                 local t_ro0 = rt.now_ms()
                 local kaihen_mod = load_kaihen_module(rt, fs, buf_log)
-                local ok_kh, startup_or_err = pcall(kaihen_mod.run_kaihen, rt, fs, buf_log)
+                local function live_log(msg)
+                    buf_log(msg)
+                    flush_new_lines()
+                    pcall(_G.e.tag, _G.e, {"flip"})
+                end
+                local ok_kh, startup_or_err = pcall(kaihen_mod.run_kaihen, rt, fs, live_log)
                 local ro_ms = math.floor((rt.now_ms() - t_ro0) + 0.5)
                 local total_ms = math.floor((rt.now_ms() - t_run0) + 0.5)
                 buf_log(string.format("SUMMARY: Prep=%dms Race=%dms Promote=%dms ro_takeover=%dms | Total=%dms",
