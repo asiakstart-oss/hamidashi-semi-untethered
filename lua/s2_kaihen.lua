@@ -155,7 +155,7 @@ end
 -- ---------------------------------------------------------------------------
 -- 2. Stage C & D Live Execution on Promoted `_G.fsKaihen` Session
 -- ---------------------------------------------------------------------------
-function M.run_kaihen(rt, fs, log_fn)
+function M.run_kaihen(rt, fs, log_fn, step_mode)
     local function kh_log(msg)
         if log_fn then log_fn("KH: " .. msg) end
     end
@@ -701,6 +701,7 @@ function M.run_kaihen(rt, fs, log_fn)
         ctx                         = ctx,
         slots                       = slots,
         ep                          = ep,
+        stepMode                    = step_mode,
         kh_log                      = kh_log,
         arena_alloc                 = arena_alloc,
         track                       = track,

@@ -382,7 +382,7 @@ function M.start_frame_runner()
     local phase = (_G.fsKaihen and _G.fsKaihen.domainSession) and "kaihen" or "setup"
 
     -- Per-attempt state across sub-stage frames
-    local tracker, config, setup, campaign_state, alias_res, rel_res = nil, nil, nil, nil, nil, nil
+    local tracker, config, setup, campaign_state, alias_res, rel_res, kh_step, t_ro0 = nil, nil, nil, nil, nil, nil, nil, 0
     local promoted_ok, safe_to_retry = false, false
     local t_attempt0, t_r0, t_p0 = 0, 0, 0
 
@@ -547,22 +547,25 @@ function M.start_frame_runner()
                 end
 
             elseif phase == "kaihen" then
-                local t_ro0 = rt.now_ms()
+                t_ro0 = rt.now_ms()
                 local kaihen_mod = load_kaihen_module(rt, fs, buf_log)
-                local function live_log(msg)
-                    buf_log(msg)
-                    flush_new_lines()
-                    pcall(_G.e.tag, _G.e, {"flip"})
+                kh_step = kaihen_mod.run_kaihen(rt, fs, buf_log, true)
+                phase = "kaihen_step"
+                flush_new_lines()
+
+            elseif phase == "kaihen_step" then
+                local ok_kh, more_or_err = pcall(kh_step)
+                if not ok_kh or not more_or_err then
+                    local ro_ms = math.floor((rt.now_ms() - t_ro0) + 0.5)
+                    local total_ms = math.floor((rt.now_ms() - t_run0) + 0.5)
+                    buf_log(string.format("SUMMARY: Prep=%dms Race=%dms Promote=%dms ro_takeover=%dms | Total=%dms",
+                        prep_ms, race_ms, promote_ms, ro_ms, total_ms))
+                    if not ok_kh then
+                        buf_log("KAIHEN ERROR: " .. tostring(more_or_err))
+                    end
+                    return finish_run()
                 end
-                local ok_kh, startup_or_err = pcall(kaihen_mod.run_kaihen, rt, fs, live_log)
-                local ro_ms = math.floor((rt.now_ms() - t_ro0) + 0.5)
-                local total_ms = math.floor((rt.now_ms() - t_run0) + 0.5)
-                buf_log(string.format("SUMMARY: Prep=%dms Race=%dms Promote=%dms ro_takeover=%dms | Total=%dms",
-                    prep_ms, race_ms, promote_ms, ro_ms, total_ms))
-                if not ok_kh then
-                    buf_log("KAIHEN ERROR: " .. tostring(startup_or_err))
-                end
-                return finish_run()
+                flush_new_lines()
             end
         end, function(er) return tostring(er) end)
         if not ok_step then

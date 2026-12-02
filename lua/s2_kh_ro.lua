@@ -473,20 +473,24 @@ function R.run_ro_and_bootstrap(M, env)
             th_slot, 0, mapped_entry, args_addr, 0))
         assert(crc == 0, "KH: bootstrap pthread_create failed")
         local bs_thread = rt.rd_u64(th_slot)
+        return {
+            argsAddr   = args_addr,
+            thread     = bs_thread,
+            slot       = th_slot,
+            deadline   = rt.now_ms() + 120000,
+            nextPoll   = rt.now_ms() + 3000,
+        }
+    end
 
-        -- Poll args_addr + 408 (BootstrapOperation output) until operation == 10 or result ~= 0
-        local deadline = rt.now_ms() + 120000
-        rt.wait_ms(3000)
-        while rt.now_ms() < deadline do
-            local out24 = rt.rd(args_addr + 408, 24)
-            local op  = P.u32(out24, 0)
-            local res = P.u32(out24, 4)
-            if op == 10 or res ~= 0 then break end
-            rt.wait_ms(1000)
-        end
-        rt.N.call_deep(rt.SDK + P.OFFSETS.SDK.PTHREAD_JOIN, bs_thread, th_slot + 8, 0, 0, 0)
+    local function poll_bootstrap_once(bs)
+        local out24 = rt.rd(bs.argsAddr + 408, 24)
+        return P.u32(out24, 0) == 10 or P.u32(out24, 4) ~= 0 or rt.now_ms() >= bs.deadline
+    end
 
-        local out24 = rt.rd(args_addr + 408, 24)
+    local function finish_bootstrap_nro(bs)
+        rt.N.call_deep(rt.SDK + P.OFFSETS.SDK.PTHREAD_JOIN, bs.thread, bs.slot + 8, 0, 0, 0)
+
+        local out24 = rt.rd(bs.argsAddr + 408, 24)
         local rec = {
             operation            = P.u32(out24, 0),
             result               = P.u32(out24, 4),
@@ -501,53 +505,102 @@ function R.run_ro_and_bootstrap(M, env)
             str_format("KH: bootstrap failed op=%d rc=0x%x", rec.operation, rec.result))
         ctx.henStartup = rec
         _G.__KH.stages.complete = true
-    end
-
-    -- Execute Stage C pipeline with Stage D post-HEN alias retirement in `finally`
-    local ok_chain, err_chain = pcall(function()
-        verify_and_relocate_sd()
-        arm_endpoint()
-        derive_layout_and_loader()
-        open_notifier()
-        open_pm_sessions()
-        copy_loader_and_open_codefs()
-        prepare_workers_and_donor()
-        bind_sessions_and_gate_event()
-        launch_and_activate_ro()
-        run_bootstrap_nro()
-        -- Wait for OunceHEN's GameArm::openPackage initial retained-alias read before retiring
-        local retire_wait_ms = (ctx.henStartup and ctx.henStartup.gateRestoreResult == 0xea01) and 8000 or 2000
+        local retire_wait_ms = (rec.gateRestoreResult == 0xea01) and 8000 or 2000
         kh_log(str_format("=== HEN IS RUNNING === waiting %ds before retiring cache alias...", retire_wait_ms / 1000))
-        rt.wait_ms(retire_wait_ms)
-    end)
-
-    -- Stage D: Neutralize stale heap pointers in save partition (commits e829f45 & d1846b2)
-    pcall(function()
-        if ctx.candidateHandle and ctx.candidateHandle ~= 0 then
-            fs.ipc_storage_invalidate(ctx.candidateHandle, 0, 0x8000)
-            local rbuf = arena_alloc(0x1000)
-            rt.wr(rbuf, str_rep(str_char(0x42), 16))
-            fs.ipc_storage_write(ctx.candidateHandle, 0, rbuf, 16)
-            local sm = fs.open_mount("save")
-            if sm and sm.handle ~= 0 then
-                local cr, tx = fs.ipc_commit(sm.handle)
-                rt.close_handle(sm.handle)
-                kh_log(str_format("RETIRE: cache invalidated + alias neutralised tx=0x%x rc=0x%x", tx or 0, cr or 0))
-            end
-        end
-    end)
-
-    if not ctx.henStartup then
-        for i = #ctx.handles, 1, -1 do
-            pcall(rt.close_handle, ctx.handles[i].handle)
-        end
-        _G.__KH_TRACKED = nil
-        if _G.__KH then _G.__KH.sd = nil end
+        return retire_wait_ms
     end
 
-    if not ok_chain then error(err_chain) end
-    kh_log("=== READY! Close Hamidashi Creative Demo and hold R while launching a game ===")
-    return ctx.henStartup
+    local function retire_and_finalize(ok_chain, err_chain)
+        -- Stage D: Neutralize stale heap pointers in save partition (commits e829f45 & d1846b2)
+        pcall(function()
+            if ctx.candidateHandle and ctx.candidateHandle ~= 0 then
+                fs.ipc_storage_invalidate(ctx.candidateHandle, 0, 0x8000)
+                local rbuf = arena_alloc(0x1000)
+                rt.wr(rbuf, str_rep(str_char(0x42), 16))
+                fs.ipc_storage_write(ctx.candidateHandle, 0, rbuf, 16)
+                local sm = fs.open_mount("save")
+                if sm and sm.handle ~= 0 then
+                    local cr, tx = fs.ipc_commit(sm.handle)
+                    rt.close_handle(sm.handle)
+                    kh_log(str_format("RETIRE: cache invalidated + alias neutralised tx=0x%x rc=0x%x", tx or 0, cr or 0))
+                end
+            end
+        end)
+
+        if not ctx.henStartup then
+            for i = #ctx.handles, 1, -1 do
+                pcall(rt.close_handle, ctx.handles[i].handle)
+            end
+            _G.__KH_TRACKED = nil
+            if _G.__KH then _G.__KH.sd = nil end
+        end
+
+        if not ok_chain then error(err_chain) end
+        kh_log("=== READY! Close Hamidashi Creative Demo and hold R while launching a game ===")
+        return ctx.henStartup
+    end
+
+    local sync_steps = {
+        verify_and_relocate_sd,
+        arm_endpoint,
+        derive_layout_and_loader,
+        open_notifier,
+        open_pm_sessions,
+        copy_loader_and_open_codefs,
+        prepare_workers_and_donor,
+        bind_sessions_and_gate_event,
+        launch_and_activate_ro,
+    }
+
+    if env.stepMode then
+        local stage_idx = 1
+        local bs_state = nil
+        local retire_until = nil
+        return function()
+            local ok_s, err_s = pcall(function()
+                if stage_idx <= #sync_steps then
+                    sync_steps[stage_idx]()
+                    stage_idx = stage_idx + 1
+                elseif stage_idx == #sync_steps + 1 then
+                    bs_state = run_bootstrap_nro()
+                    stage_idx = stage_idx + 1
+                elseif stage_idx == #sync_steps + 2 then
+                    if rt.now_ms() < bs_state.nextPoll then
+                        rt.wait_ms(16)
+                        return
+                    end
+                    if poll_bootstrap_once(bs_state) then
+                        local wms = finish_bootstrap_nro(bs_state)
+                        retire_until = rt.now_ms() + wms
+                        stage_idx = stage_idx + 1
+                    else
+                        bs_state.nextPoll = rt.now_ms() + 500
+                    end
+                elseif rt.now_ms() < retire_until then
+                    rt.wait_ms(16)
+                else
+                    stage_idx = stage_idx + 1
+                end
+            end)
+            if not ok_s then
+                retire_and_finalize(false, err_s)
+            elseif stage_idx > #sync_steps + 3 then
+                return false, retire_and_finalize(true, nil)
+            end
+            return true
+        end
+    end
+
+    -- Synchronous path for non-frame-runner callers (M.run)
+    local ok_chain, err_chain = pcall(function()
+        for _, fn in ipairs(sync_steps) do fn() end
+        local bs = run_bootstrap_nro()
+        rt.wait_ms(3000)
+        while not poll_bootstrap_once(bs) do rt.wait_ms(1000) end
+        local wms = finish_bootstrap_nro(bs)
+        rt.wait_ms(wms)
+    end)
+    return retire_and_finalize(ok_chain, err_chain)
 end
 
 return R
