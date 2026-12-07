@@ -14,7 +14,7 @@ local PROMOTE = require("s2_promote")
 
 local M = {}
 
-local BASE_ATTEMPTS = 10
+local BASE_ATTEMPTS = 1 -- TEST: 1 intento para minimizar escrituras NAND (23.5.0, sin SD)
 local RETRY_PAUSE_MS = 100
 
 local function default_log(msg)
