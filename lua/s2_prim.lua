@@ -402,9 +402,9 @@ function M.packet(command, input, opts)
         if not recv_ptrs[i].fixed then unfixed[#unfixed + 1] = recv_ptrs[i] end
     end
     local special = pid or (#copies > 0)
-    local num_data_words = opts.raw_words or math_ceil((32 + #input + 2 * #unfixed) / 4)
+    local num_data_words = opts.raw_words or math_ceil((M.align_up(8 + 8 * #send_ptrs + 12 * (#send + #receive), 16) + 16 + #input + 2 * #unfixed) / 4)
     local recv_mode = (#recv_ptrs > 0) and (2 + #recv_ptrs) or 0
-    local buf = str_rep("\0", 256)
+    local buf = str_rep("\0", 0x800)
 
     local w0 = (opts.hipc_type or 4)
         + #send_ptrs * 65536
@@ -460,7 +460,12 @@ function M.packet(command, input, opts)
     for i = 1, #recv_ptrs do
         buf = M.put_bytes(buf, recv_list + 8 * (i - 1), M.receive_descriptor(recv_ptrs[i]))
     end
-    return buf
+    local total = header + 16 + #input
+    if #recv_ptrs > 0 then
+        local rl_end = recv_list + 8 * #recv_ptrs
+        if rl_end > total then total = rl_end end
+    end
+    return buf:sub(1, M.align_up(total, 16))
 end
 
 -- Find 16-byte aligned CMIF data start in a 256-byte HIPC packet
